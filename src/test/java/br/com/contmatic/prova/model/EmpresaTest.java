@@ -1,11 +1,12 @@
+
 package br.com.contmatic.prova.model;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.junit.jupiter.api.Assertions.assertEquals; //isEmpty() verifica se a coleção está vazia
-import static org.junit.jupiter.api.Assertions.assertFalse; //size() retorna a uantidade de elementos
-import static org.junit.jupiter.api.Assertions.assertNull; //contains() verifica se determinado elemento está na coleção
-import static org.junit.jupiter.api.Assertions.assertThrows; //clear() remove todos os elementos da coleção
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
@@ -23,28 +24,22 @@ import br.com.contmatic.prova.constantes.EmpresaConstantes;
 public class EmpresaTest {
 	private Empresa empresa;
 
-	@BeforeEach // roda antes de CADA teste: empresa nova
+	@BeforeEach
 	void criarEmpresa() {
 		empresa = new Empresa();
 	}
 
 	@Test
 	void deve_guardar_a_razao_social_informada() {
-		empresa.setRazaoSocial("Padaria Pão Bom"); // armazenar
-		assertThat(empresa.getRazaoSocial(), is("Padaria Pão Bom")); // verificar se o valor obtido (primeiro) é igual
-																		// ao esperado (segundo)
+		empresa.setRazaoSocial("Padaria Pão Bom");
+		assertThat(empresa.getRazaoSocial(), is("Padaria Pão Bom"));
 	}
 
 	@Test
 	void nao_deve_aceitar_razao_social_em_branco() {
-		IllegalArgumentException erro = assertThrows( // assertThrows executa o cód informado e devolve a exceção que
-														// foi lançada
-				IllegalArgumentException.class, // .class: verifica o tipo da exceção, não a classe que executou a
-												// validação
-				() -> empresa.setRazaoSocial("  ")); // () não recebe parâmetro -> (representa a ação que será executada
-														// pelo assertThrows())
-		assertEquals(EmpresaConstantes.MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA, // confere se as mensagens são as mesmas
-				erro.getMessage());
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> empresa.setRazaoSocial("  "));
+		assertEquals(EmpresaConstantes.MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA, erro.getMessage());
 	}
 
 	@Test
@@ -62,20 +57,15 @@ public class EmpresaTest {
 
 	@Test
 	void deve_guardar_cnpj_valido() {
-		empresa.setCnpj("11.222.333/0001-81"); // armazenar
+		empresa.setCnpj("11.222.333/0001-81");
 		assertThat(empresa.getCnpj(), is("11222333000181"));
 	}
 
 	@Test
 	void nao_deve_aceitar_cnpj_invalido() {
-		IllegalArgumentException erro = assertThrows( // assertThrows executa o cód informado e devolve a exceção que
-														// foi lançada
-				IllegalArgumentException.class, // .class: verifica o tipo da exceção, não a classe que executou a
-												// validação
-				() -> empresa.setCnpj("11.222.333/0001-82")); // () não recebe parâmetro -> (representa a ação que será
-																// executada pelo assertThrows())
-		assertEquals(EmpresaConstantes.MENSAGEM_CNPJ_INVALIDO, // confere se as mensagens são as mesmas
-				erro.getMessage());
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> empresa.setCnpj("11.222.333/0001-82"));
+		assertEquals(EmpresaConstantes.MENSAGEM_CNPJ_INVALIDO, erro.getMessage());
 	}
 
 	@Test
@@ -123,8 +113,7 @@ public class EmpresaTest {
 	@Test
 	void nao_deve_aceitar_quantidade_de_funcionarios_negativa() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> empresa.setQuantidadeFuncionarios(-5)); // .class: verifica o tipo da exceção, não a classe que
-																// executou a validação
+				() -> empresa.setQuantidadeFuncionarios(-5));
 		assertEquals(EmpresaConstantes.MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA, erro.getMessage());
 	}
 

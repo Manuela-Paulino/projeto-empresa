@@ -7,7 +7,7 @@ import br.com.contmatic.prova.constantes.EmpresaConstantes;
 
 public final class CnpjUtil {
 
-	private CnpjUtil() { // construtor vazio pra impedir criação de objetos desta classe
+	private CnpjUtil() {
 	}
 
 	public static void validarCnpj(String cnpj) {
@@ -20,7 +20,7 @@ public final class CnpjUtil {
 		if (cnpj == null || cnpj.isBlank()) {
 			return false;
 		}
-		String cnpjNormalizado = cnpj.trim().toUpperCase(Locale.ROOT); //// cnpj com letras maiúsculas
+		String cnpjNormalizado = cnpj.trim().toUpperCase(Locale.ROOT);
 		if (!possuiFormatoValido(cnpjNormalizado)) {
 			return false;
 		}
@@ -43,12 +43,12 @@ public final class CnpjUtil {
 	}
 
 	private static boolean todosCaracteresIguais(String cnpj) {
-		char primeiro = cnpj.charAt(EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE); // char representa um único
+		char primeiro = cnpj.charAt(EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE);
 		for (int indice = EmpresaConstantes.POSICAO_SEGUNDO_CARACTERE; indice < cnpj.length(); indice++) {
 			if (cnpj.charAt(indice) != primeiro) {
 				return false;
 			}
-		} // caractere; charAt(0) obtém o primeiro caractere do texto
+		}
 		return true;
 	}
 
@@ -67,14 +67,11 @@ public final class CnpjUtil {
 	private static int calcularDigitoVerificador(String base, List<Integer> pesos) {
 		int soma = EmpresaConstantes.VALOR_INICIAL_CALCULO_DIGITO;
 		for (int indice = EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE; indice < base.length(); indice++) {
-			int valorCaractere = base.charAt(indice) - EmpresaConstantes.CARACTERE_ZERO; // tirar duvida do 0 caractere
-																							// zero = '0'
+			int valorCaractere = base.charAt(indice) - EmpresaConstantes.CARACTERE_ZERO;
 			soma += valorCaractere * pesos.get(indice);
 		}
 		int resto = soma % EmpresaConstantes.DIVISOR_CALCULO_DV;
 		return resto < EmpresaConstantes.LIMITE_RESTO_DV ? EmpresaConstantes.DIGITO_VERIFICADOR_ZERO
-				: EmpresaConstantes.DIVISOR_CALCULO_DV - resto; // ? : operador ternário, maneira resumida de escrever
-																// if/else ex: if(resto<2){return 0;} // else{return
-																// 11-resto;}
+				: EmpresaConstantes.DIVISOR_CALCULO_DV - resto;
 	}
 }

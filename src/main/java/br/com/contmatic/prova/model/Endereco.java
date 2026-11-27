@@ -6,7 +6,7 @@ import br.com.contmatic.prova.constantes.EnderecoConstantes;
 import br.com.contmatic.prova.util.CepUtil;
 import br.com.contmatic.prova.util.ValidacaoUtil;
 
-public class Endereco { // List vai armazenar objetos da classe Endereco
+public class Endereco {
 
 	private String cep;
 	private String logradouro;
@@ -16,7 +16,6 @@ public class Endereco { // List vai armazenar objetos da classe Endereco
 	private String cidade;
 	private String estado;
 
-	// get
 	public String getCep() {
 		return cep;
 	}
@@ -24,7 +23,7 @@ public class Endereco { // List vai armazenar objetos da classe Endereco
 	public void setCep(String cep) {
 		ValidacaoUtil.validarObrigatorio(cep, EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO);
 		CepUtil.validarCep(cep);
-		this.cep = cep; // this.cep armazena o valor recebido no atributo
+		this.cep = cep;
 	}
 
 	public String getLogradouro() {
@@ -120,5 +119,4 @@ public class Endereco { // List vai armazenar objetos da classe Endereco
 				&& Objects.equals(estado, other.estado) && Objects.equals(logradouro, other.logradouro)
 				&& Objects.equals(numero, other.numero);
 	}
-
 }

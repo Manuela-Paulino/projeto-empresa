@@ -4,7 +4,7 @@ import java.util.List;
 
 public final class EmpresaConstantes {
 
-	private EmpresaConstantes() { // a classe serve apenas para armazenar constantes, não precisa criar objetos
+	private EmpresaConstantes() {
 	}
 
 	public static final String MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA = "O campo 'Razão social' é de preenchimento obrigatório";
@@ -65,5 +65,4 @@ public final class EmpresaConstantes {
 	public static final String MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA = "A quantidade de funcionários não pode ser negativa";
 
 	public static final String MENSAGEM_CAPITAL_SOCIAL_NEGATIVO = "O capital social não pode ser negativo";
-
 }

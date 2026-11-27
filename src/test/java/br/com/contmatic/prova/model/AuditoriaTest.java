@@ -131,7 +131,8 @@ public class AuditoriaTest {
 	@Test
 	void deve_retornar_to_string_com_atributos_nulos() {
 		assertEquals(
-				"Auditoria [usuarioCriacao=null, usuarioAlteracao=null, ipCriacao=null, ipAlteracao=null, dataHoraCriacao=null, dataHoraAlteracao=null]",
+				"Auditoria [usuarioCriacao=null, " + "usuarioAlteracao=null, " + "ipCriacao=null, "
+						+ "ipAlteracao=null, " + "dataHoraCriacao=null, " + "dataHoraAlteracao=null]",
 				auditoria.toString());
 	}
 
@@ -145,9 +146,9 @@ public class AuditoriaTest {
 		auditoria.setIpAlteracao("192.168.0.2");
 		auditoria.setDataHoraCriacao(dataHoraCriacao);
 		auditoria.setDataHoraAlteracao(dataHoraAlteracao);
-		assertEquals(
-				"Auditoria [usuarioCriacao=Manuela, usuarioAlteracao=Carlos, ipCriacao=192.168.0.1, ipAlteracao=192.168.0.2, dataHoraCriacao=2026-11-27T10:30, dataHoraAlteracao=2026-11-27T11:45]",
-				auditoria.toString());
+		assertEquals("Auditoria [usuarioCriacao=Manuela, " + "usuarioAlteracao=Carlos, " + "ipCriacao=192.168.0.1, "
+				+ "ipAlteracao=192.168.0.2, " + "dataHoraCriacao=2026-11-27T10:30, "
+				+ "dataHoraAlteracao=2026-11-27T11:45]", auditoria.toString());
 	}
 
 	@Test

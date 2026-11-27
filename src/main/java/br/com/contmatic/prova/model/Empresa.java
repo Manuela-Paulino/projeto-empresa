@@ -1,3 +1,4 @@
+
 package br.com.contmatic.prova.model;
 
 import java.math.BigDecimal;
@@ -13,24 +14,23 @@ import br.com.contmatic.prova.util.CnpjUtil;
 import br.com.contmatic.prova.util.ValidacaoUtil;
 
 public class Empresa {
-	// TODO lista de endereço, telefone
 	private String cnpj;
 	private String razaoSocial;
 	private Integer quantidadeFuncionarios;
 	private BigDecimal capitalSocial;
 	private LocalDate dataAbertura;
-	private Boolean ativa; // classe wrapper do primitivo boolean, assim como Integer
+	private Boolean ativa;
 	private List<Endereco> enderecos = new ArrayList<>();
-	private Set<Telefone> telefones = new HashSet<>(); // permite varios telefones mas nao aceita duplicados
+	private Set<Telefone> telefones = new HashSet<>();
 	private Auditoria auditoria;
 
-	public String getCnpj() { // consultar/ obter um valor
+	public String getCnpj() {
 		return cnpj;
 	}
 
-	public void setCnpj(String cnpj) { // armazenar/ definir um valor
+	public void setCnpj(String cnpj) {
 		ValidacaoUtil.validarObrigatorio(cnpj, EmpresaConstantes.MENSAGEM_CNPJ_OBRIGATORIO);
-		CnpjUtil.validarCnpj(cnpj); // TODO 1 método = 1 função
+		CnpjUtil.validarCnpj(cnpj);
 		this.cnpj = CnpjUtil.normalizarCnpj(cnpj);
 	}
 
@@ -43,11 +43,11 @@ public class Empresa {
 		this.razaoSocial = razaoSocial;
 	}
 
-	public Integer getQuantidadeFuncionarios() { // devolve a qtd de funcionarios armazenada no atributo
+	public Integer getQuantidadeFuncionarios() {
 		return quantidadeFuncionarios;
 	}
 
-	public void setQuantidadeFuncionarios(Integer quantidadeFuncionarios) { // recebe uma qtd e armazena no atributo da empresa
+	public void setQuantidadeFuncionarios(Integer quantidadeFuncionarios) {
 		ValidacaoUtil.validarNaoNegativo(quantidadeFuncionarios,
 				EmpresaConstantes.MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA);
 		this.quantidadeFuncionarios = quantidadeFuncionarios;
@@ -128,7 +128,7 @@ public class Empresa {
 	}
 
 	@Override
-	public int hashCode() { // faz otimização de busca
+	public int hashCode() {
 		return Objects.hash(cnpj);
 	}
 
@@ -137,19 +137,10 @@ public class Empresa {
 		if (this == obj) {
 			return true;
 		}
-		if (obj == null || getClass() != obj.getClass()) { // getClass verifica se o obj recebido pertence à mesma
-															// classe do obj atual
-			return false; // obj.getClass() devolve a classe do obj recebido
+		if (obj == null || getClass() != obj.getClass()) {
+			return false;
 		}
-		Empresa other = (Empresa) obj; // converte obj para o tipo Empresa
+		Empresa other = (Empresa) obj;
 		return cnpj != null && Objects.equals(cnpj, other.cnpj);
 	}
-	// TODO primeiro validação e modelagem, depois os testes
-	// TODO json e regex
-	// TODO equals e hashcode precisam ter os mesmos campos
-	// TODO == compara o endereço da memória, não o valor
-	// TODO todas as classes de modelagem precisa ter toString, Equals e HashCode
-	// TODO StringBuilder com append ao invés do +
-	// TODO não pode número mágico
-	// TODO tem que retornar se é true ou false, e com base nisso retornar a exceção
 }

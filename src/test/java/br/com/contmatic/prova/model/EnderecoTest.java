@@ -22,8 +22,6 @@ public class EnderecoTest {
 		endereco = new Endereco();
 	}
 
-	// GETTERS E SETTERS
-
 	@Test
 	void deve_guardar_a_cidade_informada() {
 		endereco.setCidade("São Paulo");

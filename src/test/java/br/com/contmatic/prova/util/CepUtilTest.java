@@ -12,8 +12,7 @@ public class CepUtilTest {
 
 	@Test
 	void deve_aceitar_cep_sem_hifen() {
-		assertDoesNotThrow( // verifica se a validação termina sem lançar exceção
-				() -> CepUtil.validarCep("01001000"));
+		assertDoesNotThrow(() -> CepUtil.validarCep("01001000"));
 	}
 
 	@Test
@@ -33,8 +32,7 @@ public class CepUtilTest {
 
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validarCep(""));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
-	} // () -> não recebe parâmetro, representa a ação que será executada pelo
-		// assertThrows
+	}
 
 	@Test
 	void nao_deve_aceitar_cep_em_branco() {
@@ -83,5 +81,5 @@ public class CepUtilTest {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> CepUtil.validarCep(" 01001-000 "));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
-	} // trim() remove os espaços em branco do começo e do final de um texto
+	}
 }

@@ -2,7 +2,7 @@ package br.com.contmatic.prova.constantes;
 
 public final class EnderecoConstantes {
 
-	private EnderecoConstantes() { // private impede a criação de objetos dessa classe
+	private EnderecoConstantes() {
 	}
 
 	public static final String MENSAGEM_CIDADE_OBRIGATORIA = "O campo 'Cidade' é de preenchimento obrigatório";
@@ -16,7 +16,7 @@ public final class EnderecoConstantes {
 	public static final int QUANTIDADE_DIGITOS_CEP_DEPOIS_HIFEN = 3;
 
 	public static final String PADRAO_CEP = "[0-9]{" + QUANTIDADE_DIGITOS_CEP_ANTES_HIFEN + "}-?[0-9]{"
-			+ QUANTIDADE_DIGITOS_CEP_DEPOIS_HIFEN + "}";                              // -? permite um hífen opcional
+			+ QUANTIDADE_DIGITOS_CEP_DEPOIS_HIFEN + "}";
 
 	public static final String MENSAGEM_LOGRADOURO_OBRIGATORIO = "O campo 'Logradouro' é de preenchimento obrigatório";
 

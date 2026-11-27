@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 public final class ValidacaoUtil {
 
 	private ValidacaoUtil() {
-
 	}
 
 	private static boolean estaPreenchido(String valor) {
@@ -15,29 +14,25 @@ public final class ValidacaoUtil {
 
 	public static void validarObrigatorio(String valor, String mensagem) {
 		if (!estaPreenchido(valor)) {
-			throw new IllegalArgumentException(mensagem); // lança uma exceção, indica que o argumento recebido é
-															// inválido e informa o motivo
+			throw new IllegalArgumentException(mensagem);
 		}
 	}
 
-	private static boolean ehNaoNegativo(Integer valor) { // Integer permite representar uma informação não preenchida
+	private static boolean ehNaoNegativo(Integer valor) {
 		return valor == null || valor >= 0;
 	}
 
-	public static void validarNaoNegativo(Integer valor, String mensagem) { // Integer permite representar uma
-																			// informação não preenchida
+	public static void validarNaoNegativo(Integer valor, String mensagem) {
 		if (!ehNaoNegativo(valor)) {
 			throw new IllegalArgumentException(mensagem);
 		}
 	}
 
 	private static boolean ehNaoNegativo(BigDecimal valor) {
-		return valor == null || valor.compareTo(BigDecimal.ZERO) >= 0; // compareTo compara o valor de um BigDecimal com
-																		// outro
+		return valor == null || valor.compareTo(BigDecimal.ZERO) >= 0;
 	}
 
-	public static void validarNaoNegativo(BigDecimal valor, String mensagem) { // sobrecarga de métodos
-																				// (validarNaoNegativo())
+	public static void validarNaoNegativo(BigDecimal valor, String mensagem) {
 		if (!ehNaoNegativo(valor)) {
 			throw new IllegalArgumentException(mensagem);
 		}

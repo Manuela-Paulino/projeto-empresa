@@ -30,14 +30,12 @@ public class CnpjUtilTest {
 
 	@Test
 	void deve_aceitar_cnpj_numerico_valido() {
-		assertDoesNotThrow( // verifica se a execução termina sem lançar uma execução
-				() -> CnpjUtil.validarCnpj("11.222.333/0001-81"));
+		assertDoesNotThrow(() -> CnpjUtil.validarCnpj("11.222.333/0001-81"));
 	}
 
 	@Test
 	void deve_aceitar_cnpj_alfanumerico_valido() {
-		assertDoesNotThrow( // verifica se a execução termina sem lançar uma execução
-				() -> CnpjUtil.validarCnpj("12.ABC.345/01DE-35"));
+		assertDoesNotThrow(() -> CnpjUtil.validarCnpj("12.ABC.345/01DE-35"));
 	}
 
 	@Test
@@ -62,8 +60,7 @@ public class CnpjUtilTest {
 	@Test
 	void nao_deve_aceitar_cnpj_com_todos_os_digitos_iguais() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CnpjUtil.validarCnpj("11.111.111/1111-11")); // () não recebe parâmetro -> (representa a ação que
-																	// será executada pelo assertThrows())
+				() -> CnpjUtil.validarCnpj("11.111.111/1111-11"));
 		assertEquals(EmpresaConstantes.MENSAGEM_CNPJ_INVALIDO, erro.getMessage());
 	}
 
