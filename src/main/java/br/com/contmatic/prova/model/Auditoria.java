@@ -20,7 +20,7 @@ public class Auditoria {
 	}
 
 	public void setUsuarioCriacao(String usuarioCriacao) {
-		ValidacaoUtil.validarObrigatorio(usuarioCriacao, AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO);
+		ValidacaoUtil.validateRequired(usuarioCriacao, AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO);
 		this.usuarioCriacao = usuarioCriacao;
 	}
 
@@ -37,7 +37,7 @@ public class Auditoria {
 	}
 
 	public void setIpCriacao(String ipCriacao) {
-		ValidacaoUtil.validarObrigatorio(ipCriacao, AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO);
+		ValidacaoUtil.validateRequired(ipCriacao, AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO);
 		this.ipCriacao = ipCriacao;
 	}
 
@@ -54,7 +54,7 @@ public class Auditoria {
 	}
 
 	public void setDataHoraCriacao(LocalDateTime dataHoraCriacao) {
-		ValidacaoUtil.validarObrigatorio(dataHoraCriacao, AuditoriaConstantes.MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA);
+		ValidacaoUtil.validateRequired(dataHoraCriacao, AuditoriaConstantes.MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA);
 		this.dataHoraCriacao = dataHoraCriacao;
 	}
 

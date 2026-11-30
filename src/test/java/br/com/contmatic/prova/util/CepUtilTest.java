@@ -12,74 +12,74 @@ public class CepUtilTest {
 
 	@Test
 	void deve_aceitar_cep_sem_hifen() {
-		assertDoesNotThrow(() -> CepUtil.validarCep("01001000"));
+		assertDoesNotThrow(() -> CepUtil.validateZipCode("01001000"));
 	}
 
 	@Test
 	void deve_aceitar_cep_com_hifen() {
-		assertDoesNotThrow(() -> CepUtil.validarCep("01001-000"));
+		assertDoesNotThrow(() -> CepUtil.validateZipCode("01001-000"));
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_nulo() {
 
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validarCep(null));
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validateZipCode(null));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_vazio() {
 
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validarCep(""));
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validateZipCode(""));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_em_branco() {
 
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validarCep("  "));
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> CepUtil.validateZipCode("  "));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_menos_de_oito_digitos() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CepUtil.validarCep("0100100"));
+				() -> CepUtil.validateZipCode("0100100"));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_mais_de_oito_digitos() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CepUtil.validarCep("010010000"));
+				() -> CepUtil.validateZipCode("010010000"));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_letras() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CepUtil.validarCep("01A01-000"));
+				() -> CepUtil.validateZipCode("01A01-000"));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_hifen_em_posicao_incorreta() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CepUtil.validarCep("0100-1000"));
+				() -> CepUtil.validateZipCode("0100-1000"));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_caracteres_especiais() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CepUtil.validarCep("01001@000"));
+				() -> CepUtil.validateZipCode("01001@000"));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_espacos_externos() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> CepUtil.validarCep(" 01001-000 "));
+				() -> CepUtil.validateZipCode(" 01001-000 "));
 		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 }

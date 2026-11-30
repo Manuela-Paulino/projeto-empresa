@@ -9,33 +9,33 @@ public final class CpfUtil {
 	private CpfUtil() {
 	}
 
-	public static void validarCpf(String cpf) {
-		if (!ehCpfValido(cpf)) {
+	public static void validateCpf(String cpf) {
+		if (!isValidCpf(cpf)) {
 			throw new IllegalArgumentException(CpfConstantes.MENSAGEM_CPF_INVALIDO);
 		}
 	}
 
-	private static boolean ehCpfValido(String cpf) {
+	private static boolean isValidCpf(String cpf) {
 		if (cpf == null || cpf.isBlank()) {
 			return false;
 		}
 		String cpfNormalizado = cpf.trim();
-		if (!possuiFormatoValido(cpfNormalizado)) {
+		if (!hasValidFormat(cpfNormalizado)) {
 			return false;
 		}
-		String cpfSemFormatacao = removerFormatacao(cpfNormalizado);
-		return !todosCaracteresIguais(cpfSemFormatacao) && digitosVerificadoresValidos(cpfSemFormatacao);
+		String cpfSemFormatacao = removeFormatting(cpfNormalizado);
+		return !areAllCharactersEqual(cpfSemFormatacao) && areCheckDigitsValid(cpfSemFormatacao);
 	}
 
-	private static boolean possuiFormatoValido(String cpf) {
+	private static boolean hasValidFormat(String cpf) {
 		return cpf.matches(CpfConstantes.PADRAO_CPF) || cpf.matches(CpfConstantes.PADRAO_CPF_FORMATADO);
 	}
 
-	private static String removerFormatacao(String cpf) {
+	private static String removeFormatting(String cpf) {
 		return cpf.replace(CpfConstantes.SEPARADOR_PONTO_CPF, "").replace(CpfConstantes.SEPARADOR_HIFEN_CPF, "");
 	}
 
-	private static boolean todosCaracteresIguais(String cpf) {
+	private static boolean areAllCharactersEqual(String cpf) {
 		char primeiroCaractere = cpf.charAt(CpfConstantes.POSICAO_PRIMEIRO_CARACTERE);
 		for (int indice = CpfConstantes.POSICAO_SEGUNDO_CARACTERE; indice < cpf.length(); indice++) {
 			if (cpf.charAt(indice) != primeiroCaractere) {
@@ -45,21 +45,21 @@ public final class CpfUtil {
 		return true;
 	}
 
-	private static boolean digitosVerificadoresValidos(String cpf) {
+	private static boolean areCheckDigitsValid(String cpf) {
 		String base = cpf.substring(CpfConstantes.POSICAO_PRIMEIRO_CARACTERE, CpfConstantes.TAMANHO_BASE_CPF);
-		int primeiroDigitoCalculado = calcularDigitoVerificador(base, CpfConstantes.PESOS_PRIMEIRO_DV);
+		int primeiroDigitoCalculado = calculateCheckDigit(base, CpfConstantes.PESOS_PRIMEIRO_DV);
 		int primeiroDigitoInformado = Character.getNumericValue(cpf.charAt(CpfConstantes.POSICAO_PRIMEIRO_DV_CPF));
 		if (primeiroDigitoCalculado != primeiroDigitoInformado) {
 			return false;
 		}
 		String baseComPrimeiroDigito = cpf.substring(CpfConstantes.POSICAO_PRIMEIRO_CARACTERE,
 				CpfConstantes.POSICAO_SEGUNDO_DV_CPF);
-		int segundoDigitoCalculado = calcularDigitoVerificador(baseComPrimeiroDigito, CpfConstantes.PESOS_SEGUNDO_DV);
+		int segundoDigitoCalculado = calculateCheckDigit(baseComPrimeiroDigito, CpfConstantes.PESOS_SEGUNDO_DV);
 		int segundoDigitoInformado = Character.getNumericValue(cpf.charAt(CpfConstantes.POSICAO_SEGUNDO_DV_CPF));
 		return segundoDigitoCalculado == segundoDigitoInformado;
 	}
 
-	private static int calcularDigitoVerificador(String base, List<Integer> pesos) {
+	private static int calculateCheckDigit(String base, List<Integer> pesos) {
 		int soma = CpfConstantes.VALOR_INICIAL_SOMA;
 		for (int indice = CpfConstantes.POSICAO_PRIMEIRO_CARACTERE; indice < pesos.size(); indice++) {
 			int valorCaractere = Character.getNumericValue(base.charAt(indice));

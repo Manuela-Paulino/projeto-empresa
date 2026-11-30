@@ -13,7 +13,7 @@ import br.com.contmatic.prova.constantes.EmpresaConstantes;
 import br.com.contmatic.prova.util.CnpjUtil;
 import br.com.contmatic.prova.util.ValidacaoUtil;
 
-public class Empresa {
+public class Empresa extends Auditoria {
 	private String cnpj;
 	private String razaoSocial;
 	private Integer quantidadeFuncionarios;
@@ -22,16 +22,15 @@ public class Empresa {
 	private Boolean ativa;
 	private List<Endereco> enderecos = new ArrayList<>();
 	private Set<Telefone> telefones = new HashSet<>();
-	private Auditoria auditoria;
 
 	public String getCnpj() {
 		return cnpj;
 	}
 
 	public void setCnpj(String cnpj) {
-		ValidacaoUtil.validarObrigatorio(cnpj, EmpresaConstantes.MENSAGEM_CNPJ_OBRIGATORIO);
-		CnpjUtil.validarCnpj(cnpj);
-		this.cnpj = CnpjUtil.normalizarCnpj(cnpj);
+		ValidacaoUtil.validateRequired(cnpj, EmpresaConstantes.MENSAGEM_CNPJ_OBRIGATORIO);
+		CnpjUtil.validateCnpj(cnpj);
+		this.cnpj = CnpjUtil.normalizeCnpj(cnpj);
 	}
 
 	public String getRazaoSocial() {
@@ -39,7 +38,7 @@ public class Empresa {
 	}
 
 	public void setRazaoSocial(String razaoSocial) {
-		ValidacaoUtil.validarObrigatorio(razaoSocial, EmpresaConstantes.MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA);
+		ValidacaoUtil.validateRequired(razaoSocial, EmpresaConstantes.MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA);
 		this.razaoSocial = razaoSocial;
 	}
 
@@ -48,7 +47,7 @@ public class Empresa {
 	}
 
 	public void setQuantidadeFuncionarios(Integer quantidadeFuncionarios) {
-		ValidacaoUtil.validarNaoNegativo(quantidadeFuncionarios,
+		ValidacaoUtil.validateNonNegative(quantidadeFuncionarios,
 				EmpresaConstantes.MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA);
 		this.quantidadeFuncionarios = quantidadeFuncionarios;
 	}
@@ -58,7 +57,7 @@ public class Empresa {
 	}
 
 	public void setCapitalSocial(BigDecimal capitalSocial) {
-		ValidacaoUtil.validarNaoNegativo(capitalSocial, EmpresaConstantes.MENSAGEM_CAPITAL_SOCIAL_NEGATIVO);
+		ValidacaoUtil.validateNonNegative(capitalSocial, EmpresaConstantes.MENSAGEM_CAPITAL_SOCIAL_NEGATIVO);
 		this.capitalSocial = capitalSocial;
 	}
 
@@ -94,14 +93,6 @@ public class Empresa {
 		this.telefones = telefones == null ? new HashSet<>() : new HashSet<>(telefones);
 	}
 
-	public Auditoria getAuditoria() {
-		return auditoria;
-	}
-
-	public void setAuditoria(Auditoria auditoria) {
-		this.auditoria = auditoria;
-	}
-
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
@@ -121,8 +112,6 @@ public class Empresa {
 		builder.append(enderecos);
 		builder.append(", telefones=");
 		builder.append(telefones);
-		builder.append(", auditoria=");
-		builder.append(auditoria);
 		builder.append("]");
 		return builder.toString();
 	}

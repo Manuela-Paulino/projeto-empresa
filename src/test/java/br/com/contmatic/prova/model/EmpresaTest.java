@@ -244,22 +244,10 @@ public class EmpresaTest {
 	}
 
 	@Test
-	void deve_guardar_auditoria_informada() {
-		Auditoria auditoria = new Auditoria();
-		empresa.setAuditoria(auditoria);
-		assertEquals(auditoria, empresa.getAuditoria());
-	}
-
-	@Test
-	void deve_aceitar_auditoria_nao_informada() {
-		empresa.setAuditoria(null);
-		assertNull(empresa.getAuditoria());
-	}
-
-	@Test
 	void deve_retornar_to_string_com_atributos_nulos() {
 		assertEquals(
-				"Empresa [cnpj=null, razaoSocial=null, quantidadeFuncionarios=null, capitalSocial=null, dataAbertura=null, ativa=null, enderecos=[], telefones=[], auditoria=null]",
+				"Empresa [cnpj=null, razaoSocial=null, quantidadeFuncionarios=null, capitalSocial=null, dataAbertura=null, ativa=null, "
+				+ "enderecos=[], telefones=[]]",
 				empresa.toString());
 	}
 
@@ -272,7 +260,8 @@ public class EmpresaTest {
 		empresa.setDataAbertura(LocalDate.of(2020, 3, 15));
 		empresa.setAtiva(true);
 		assertEquals(
-				"Empresa [cnpj=11222333000181, razaoSocial=Padaria Pão Bom, quantidadeFuncionarios=25, capitalSocial=1500.50, dataAbertura=2020-03-15, ativa=true, enderecos=[], telefones=[], auditoria=null]",
+				"Empresa [cnpj=11222333000181, razaoSocial=Padaria Pão Bom, quantidadeFuncionarios=25, capitalSocial=1500.50, "
+				+ "dataAbertura=2020-03-15, ativa=true, enderecos=[], telefones=[]]",
 				empresa.toString());
 	}
 

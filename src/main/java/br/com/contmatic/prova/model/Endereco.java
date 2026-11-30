@@ -6,7 +6,7 @@ import br.com.contmatic.prova.constantes.EnderecoConstantes;
 import br.com.contmatic.prova.util.CepUtil;
 import br.com.contmatic.prova.util.ValidacaoUtil;
 
-public class Endereco {
+public class Endereco extends Auditoria {
 
 	private String cep;
 	private String logradouro;
@@ -21,8 +21,8 @@ public class Endereco {
 	}
 
 	public void setCep(String cep) {
-		ValidacaoUtil.validarObrigatorio(cep, EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO);
-		CepUtil.validarCep(cep);
+		ValidacaoUtil.validateRequired(cep, EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO);
+		CepUtil.validateZipCode(cep);
 		this.cep = cep;
 	}
 
@@ -31,7 +31,7 @@ public class Endereco {
 	}
 
 	public void setLogradouro(String logradouro) {
-		ValidacaoUtil.validarObrigatorio(logradouro, EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO);
+		ValidacaoUtil.validateRequired(logradouro, EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO);
 		this.logradouro = logradouro;
 	}
 
@@ -40,7 +40,7 @@ public class Endereco {
 	}
 
 	public void setNumero(String numero) {
-		ValidacaoUtil.validarObrigatorio(numero, EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO);
+		ValidacaoUtil.validateRequired(numero, EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO);
 		this.numero = numero;
 	}
 
@@ -57,7 +57,7 @@ public class Endereco {
 	}
 
 	public void setBairro(String bairro) {
-		ValidacaoUtil.validarObrigatorio(bairro, EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO);
+		ValidacaoUtil.validateRequired(bairro, EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO);
 		this.bairro = bairro;
 	}
 
@@ -66,7 +66,7 @@ public class Endereco {
 	}
 
 	public void setCidade(String cidade) {
-		ValidacaoUtil.validarObrigatorio(cidade, EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA);
+		ValidacaoUtil.validateRequired(cidade, EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA);
 		this.cidade = cidade;
 	}
 
@@ -75,7 +75,7 @@ public class Endereco {
 	}
 
 	public void setEstado(String estado) {
-		ValidacaoUtil.validarObrigatorio(estado, EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO);
+		ValidacaoUtil.validateRequired(estado, EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO);
 		this.estado = estado;
 	}
 

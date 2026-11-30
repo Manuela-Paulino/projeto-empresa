@@ -8,42 +8,42 @@ public final class ValidacaoUtil {
 	private ValidacaoUtil() {
 	}
 
-	private static boolean estaPreenchido(String valor) {
+	private static boolean isNotBlank(String valor) {
 		return valor != null && !valor.isBlank();
 	}
 
-	public static void validarObrigatorio(String valor, String mensagem) {
-		if (!estaPreenchido(valor)) {
+	public static void validateRequired(String valor, String mensagem) {
+		if (!isNotBlank(valor)) {
 			throw new IllegalArgumentException(mensagem);
 		}
 	}
 
-	private static boolean ehNaoNegativo(Integer valor) {
+	private static boolean isNonNegative(Integer valor) {
 		return valor == null || valor >= 0;
 	}
 
-	public static void validarNaoNegativo(Integer valor, String mensagem) {
-		if (!ehNaoNegativo(valor)) {
+	public static void validateNonNegative(Integer valor, String mensagem) {
+		if (!isNonNegative(valor)) {
 			throw new IllegalArgumentException(mensagem);
 		}
 	}
 
-	private static boolean ehNaoNegativo(BigDecimal valor) {
+	private static boolean isNonNegative(BigDecimal valor) {
 		return valor == null || valor.compareTo(BigDecimal.ZERO) >= 0;
 	}
 
-	public static void validarNaoNegativo(BigDecimal valor, String mensagem) {
-		if (!ehNaoNegativo(valor)) {
+	public static void validateNonNegative(BigDecimal valor, String mensagem) {
+		if (!isNonNegative(valor)) {
 			throw new IllegalArgumentException(mensagem);
 		}
 	}
 
-	private static boolean estaPreenchido(LocalDateTime valor) {
+	private static boolean isNotBlank(LocalDateTime valor) {
 		return valor != null;
 	}
 
-	public static void validarObrigatorio(LocalDateTime valor, String mensagem) {
-		if (!estaPreenchido(valor)) {
+	public static void validateRequired(LocalDateTime valor, String mensagem) {
+		if (!isNotBlank(valor)) {
 			throw new IllegalArgumentException(mensagem);
 		}
 	}

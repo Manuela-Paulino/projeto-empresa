@@ -6,7 +6,7 @@ import br.com.contmatic.prova.constantes.TelefoneConstantes;
 import br.com.contmatic.prova.util.TelefoneUtil;
 import br.com.contmatic.prova.util.ValidacaoUtil;
 
-public class Telefone {
+public class Telefone extends Auditoria {
 
 	private String ddd;
 	private String numero;
@@ -16,8 +16,8 @@ public class Telefone {
 	}
 
 	public void setDdd(String ddd) {
-		ValidacaoUtil.validarObrigatorio(ddd, TelefoneConstantes.MENSAGEM_DDD_OBRIGATORIO);
-		TelefoneUtil.validarDdd(ddd);
+		ValidacaoUtil.validateRequired(ddd, TelefoneConstantes.MENSAGEM_DDD_OBRIGATORIO);
+		TelefoneUtil.validateAreaCode(ddd);
 		this.ddd = ddd;
 	}
 
@@ -26,8 +26,8 @@ public class Telefone {
 	}
 
 	public void setNumero(String numero) {
-		ValidacaoUtil.validarObrigatorio(numero, TelefoneConstantes.MENSAGEM_NUMERO_OBRIGATORIO);
-		TelefoneUtil.validarNumero(numero);
+		ValidacaoUtil.validateRequired(numero, TelefoneConstantes.MENSAGEM_NUMERO_OBRIGATORIO);
+		TelefoneUtil.validatePhoneNumber(numero);
 		this.numero = numero;
 	}
 
