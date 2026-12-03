@@ -1,10 +1,15 @@
 package br.com.contmatic.prova.model;
 
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_DATA_HORA_ALTERACAO_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_IP_ALTERACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_USUARIO_ALTERACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateRequired;
+
 import java.time.LocalDateTime;
 import java.util.Objects;
-
-import br.com.contmatic.prova.constantes.AuditoriaConstantes;
-import br.com.contmatic.prova.util.ValidacaoUtil;
 
 public class Auditoria {
 
@@ -20,7 +25,7 @@ public class Auditoria {
 	}
 
 	public void setUsuarioCriacao(String usuarioCriacao) {
-		ValidacaoUtil.validateRequired(usuarioCriacao, AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO);
+		validateRequired(usuarioCriacao, MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO);
 		this.usuarioCriacao = usuarioCriacao;
 	}
 
@@ -29,6 +34,7 @@ public class Auditoria {
 	}
 
 	public void setUsuarioAlteracao(String usuarioAlteracao) {
+		validateRequired(usuarioAlteracao, MENSAGEM_USUARIO_ALTERACAO_OBRIGATORIO);
 		this.usuarioAlteracao = usuarioAlteracao;
 	}
 
@@ -37,7 +43,7 @@ public class Auditoria {
 	}
 
 	public void setIpCriacao(String ipCriacao) {
-		ValidacaoUtil.validateRequired(ipCriacao, AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO);
+		validateRequired(ipCriacao, MENSAGEM_IP_CRIACAO_OBRIGATORIO);
 		this.ipCriacao = ipCriacao;
 	}
 
@@ -46,6 +52,7 @@ public class Auditoria {
 	}
 
 	public void setIpAlteracao(String ipAlteracao) {
+		validateRequired(ipAlteracao, MENSAGEM_IP_ALTERACAO_OBRIGATORIO);
 		this.ipAlteracao = ipAlteracao;
 	}
 
@@ -54,7 +61,7 @@ public class Auditoria {
 	}
 
 	public void setDataHoraCriacao(LocalDateTime dataHoraCriacao) {
-		ValidacaoUtil.validateRequired(dataHoraCriacao, AuditoriaConstantes.MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA);
+		validateRequired(dataHoraCriacao, MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA);
 		this.dataHoraCriacao = dataHoraCriacao;
 	}
 
@@ -63,26 +70,8 @@ public class Auditoria {
 	}
 
 	public void setDataHoraAlteracao(LocalDateTime dataHoraAlteracao) {
+		validateRequired(dataHoraAlteracao, MENSAGEM_DATA_HORA_ALTERACAO_OBRIGATORIA);
 		this.dataHoraAlteracao = dataHoraAlteracao;
-	}
-
-	@Override
-	public String toString() {
-		StringBuilder builder = new StringBuilder();
-		builder.append("Auditoria [usuarioCriacao=");
-		builder.append(usuarioCriacao);
-		builder.append(", usuarioAlteracao=");
-		builder.append(usuarioAlteracao);
-		builder.append(", ipCriacao=");
-		builder.append(ipCriacao);
-		builder.append(", ipAlteracao=");
-		builder.append(ipAlteracao);
-		builder.append(", dataHoraCriacao=");
-		builder.append(dataHoraCriacao);
-		builder.append(", dataHoraAlteracao=");
-		builder.append(dataHoraAlteracao);
-		builder.append("]");
-		return builder.toString();
 	}
 
 	@Override
@@ -105,5 +94,24 @@ public class Auditoria {
 				&& Objects.equals(ipAlteracao, other.ipAlteracao) && Objects.equals(ipCriacao, other.ipCriacao)
 				&& Objects.equals(usuarioAlteracao, other.usuarioAlteracao)
 				&& Objects.equals(usuarioCriacao, other.usuarioCriacao);
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder builder = new StringBuilder();
+		builder.append("Auditoria [usuarioCriacao=");
+		builder.append(usuarioCriacao);
+		builder.append(", usuarioAlteracao=");
+		builder.append(usuarioAlteracao);
+		builder.append(", ipCriacao=");
+		builder.append(ipCriacao);
+		builder.append(", ipAlteracao=");
+		builder.append(ipAlteracao);
+		builder.append(", dataHoraCriacao=");
+		builder.append(dataHoraCriacao);
+		builder.append(", dataHoraAlteracao=");
+		builder.append(dataHoraAlteracao);
+		builder.append("]");
+		return builder.toString();
 	}
 }

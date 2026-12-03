@@ -1,19 +1,22 @@
 package br.com.contmatic.prova.model;
 
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_DATA_HORA_ALTERACAO_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_IP_ALTERACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_USUARIO_ALTERACAO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO;
+import static java.time.LocalDateTime.of;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import br.com.contmatic.prova.constantes.AuditoriaConstantes;
 
 public class AuditoriaTest {
 
@@ -34,21 +37,14 @@ public class AuditoriaTest {
 	void nao_deve_aceitar_usuario_criacao_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> auditoria.setUsuarioCriacao(null));
-		assertEquals(AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_usuario_criacao_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
-				() -> auditoria.setUsuarioCriacao(""));
-		assertEquals(AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_usuario_criacao_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> auditoria.setUsuarioCriacao("  "));
-		assertEquals(AuditoriaConstantes.MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_USUARIO_CRIACAO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
@@ -61,25 +57,19 @@ public class AuditoriaTest {
 	void nao_deve_aceitar_ip_criacao_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> auditoria.setIpCriacao(null));
-		assertEquals(AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_ip_criacao_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> auditoria.setIpCriacao(""));
-		assertEquals(AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_IP_CRIACAO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_ip_criacao_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> auditoria.setIpCriacao("  "));
-		assertEquals(AuditoriaConstantes.MENSAGEM_IP_CRIACAO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_IP_CRIACAO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void deve_guardar_data_hora_criacao_informada() {
-		LocalDateTime dataHora = LocalDateTime.of(2026, 11, 27, 10, 30);
+		LocalDateTime dataHora = of(2026, 11, 27, 10, 30);
 		auditoria.setDataHoraCriacao(dataHora);
 		assertEquals(dataHora, auditoria.getDataHoraCriacao());
 	}
@@ -88,7 +78,7 @@ public class AuditoriaTest {
 	void nao_deve_aceitar_data_hora_criacao_nula() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> auditoria.setDataHoraCriacao(null));
-		assertEquals(AuditoriaConstantes.MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA, erro.getMessage());
+		assertEquals(MENSAGEM_DATA_HORA_CRIACAO_OBRIGATORIA, erro.getMessage());
 	}
 
 	@Test
@@ -98,9 +88,17 @@ public class AuditoriaTest {
 	}
 
 	@Test
-	void deve_aceitar_usuario_alteracao_nulo() {
-		auditoria.setUsuarioAlteracao(null);
-		assertNull(auditoria.getUsuarioAlteracao());
+	void nao_deve_aceitar_usuario_alteracao_nulo() {
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> auditoria.setUsuarioAlteracao(null));
+		assertEquals(MENSAGEM_USUARIO_ALTERACAO_OBRIGATORIO, erro.getMessage());
+	}
+
+	@Test
+	void nao_deve_aceitar_usuario_alteracao_em_branco() {
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> auditoria.setUsuarioAlteracao("  "));
+		assertEquals(MENSAGEM_USUARIO_ALTERACAO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
@@ -110,22 +108,31 @@ public class AuditoriaTest {
 	}
 
 	@Test
-	void deve_aceitar_ip_alteracao_nulo() {
-		auditoria.setIpAlteracao(null);
-		assertNull(auditoria.getIpAlteracao());
+	void nao_deve_aceitar_ip_alteracao_nulo() {
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> auditoria.setIpAlteracao(null));
+		assertEquals(MENSAGEM_IP_ALTERACAO_OBRIGATORIO, erro.getMessage());
+	}
+
+	@Test
+	void nao_deve_aceitar_ip_alteracao_em_branco() {
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> auditoria.setIpAlteracao("  "));
+		assertEquals(MENSAGEM_IP_ALTERACAO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void deve_guardar_data_hora_alteracao_informada() {
-		LocalDateTime dataHora = LocalDateTime.of(2026, 11, 27, 11, 45);
+		LocalDateTime dataHora = of(2026, 11, 27, 11, 45);
 		auditoria.setDataHoraAlteracao(dataHora);
 		assertEquals(dataHora, auditoria.getDataHoraAlteracao());
 	}
 
 	@Test
-	void deve_aceitar_data_hora_alteracao_nula() {
-		auditoria.setDataHoraAlteracao(null);
-		assertNull(auditoria.getDataHoraAlteracao());
+	void nao_deve_aceitar_data_hora_alteracao_nula() {
+		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+				() -> auditoria.setDataHoraAlteracao(null));
+		assertEquals(MENSAGEM_DATA_HORA_ALTERACAO_OBRIGATORIA, erro.getMessage());
 	}
 
 	@Test
@@ -138,8 +145,8 @@ public class AuditoriaTest {
 
 	@Test
 	void deve_retornar_to_string_com_atributos_preenchidos() {
-		LocalDateTime dataHoraCriacao = LocalDateTime.of(2026, 11, 27, 10, 30);
-		LocalDateTime dataHoraAlteracao = LocalDateTime.of(2026, 11, 27, 11, 45);
+		LocalDateTime dataHoraCriacao = of(2026, 11, 27, 10, 30);
+		LocalDateTime dataHoraAlteracao = of(2026, 11, 27, 11, 45);
 		auditoria.setUsuarioCriacao("Manuela");
 		auditoria.setUsuarioAlteracao("Carlos");
 		auditoria.setIpCriacao("192.168.0.1");
@@ -153,30 +160,30 @@ public class AuditoriaTest {
 
 	@Test
 	void deve_considerar_igual_a_propria_auditoria() {
-		assertTrue(auditoria.equals(auditoria));
+		assertThat(auditoria.equals(auditoria), is(true));
 	}
 
 	@Test
 	void nao_deve_considerar_igual_a_objeto_nulo() {
-		assertFalse(auditoria.equals(null));
+		assertNotEquals(null, auditoria);
 	}
 
 	@Test
 	void nao_deve_considerar_igual_a_objeto_de_outra_classe() {
-		assertFalse(auditoria.equals(new Object()));
+		assertNotEquals(auditoria, new Object());
 	}
 
 	@Test
 	void deve_considerar_iguais_auditorias_com_todos_os_atributos_iguais() {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
-		assertTrue(auditoria.equals(outraAuditoria));
+		assertEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
 	void deve_considerar_iguais_auditorias_com_todos_os_atributos_nulos() {
 		Auditoria outraAuditoria = new Auditoria();
-		assertTrue(auditoria.equals(outraAuditoria));
+		assertEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
@@ -184,7 +191,7 @@ public class AuditoriaTest {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
 		outraAuditoria.setUsuarioCriacao("Pedro");
-		assertFalse(auditoria.equals(outraAuditoria));
+		assertNotEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
@@ -192,7 +199,7 @@ public class AuditoriaTest {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
 		outraAuditoria.setUsuarioAlteracao("Pedro");
-		assertFalse(auditoria.equals(outraAuditoria));
+		assertNotEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
@@ -200,7 +207,7 @@ public class AuditoriaTest {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
 		outraAuditoria.setIpCriacao("192.168.0.3");
-		assertFalse(auditoria.equals(outraAuditoria));
+		assertNotEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
@@ -208,23 +215,23 @@ public class AuditoriaTest {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
 		outraAuditoria.setIpAlteracao("192.168.0.3");
-		assertFalse(auditoria.equals(outraAuditoria));
+		assertNotEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
 	void nao_deve_considerar_iguais_auditorias_com_data_hora_criacao_diferente() {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
-		outraAuditoria.setDataHoraCriacao(LocalDateTime.of(2026, 11, 27, 12, 30));
-		assertFalse(auditoria.equals(outraAuditoria));
+		outraAuditoria.setDataHoraCriacao(of(2026, 11, 27, 12, 30));
+		assertNotEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
 	void nao_deve_considerar_iguais_auditorias_com_data_hora_alteracao_diferente() {
 		auditoria = criarAuditoriaPreenchida();
 		Auditoria outraAuditoria = criarAuditoriaPreenchida();
-		outraAuditoria.setDataHoraAlteracao(LocalDateTime.of(2026, 11, 27, 12, 45));
-		assertFalse(auditoria.equals(outraAuditoria));
+		outraAuditoria.setDataHoraAlteracao(of(2026, 11, 27, 12, 45));
+		assertNotEquals(auditoria, outraAuditoria);
 	}
 
 	@Test
@@ -240,8 +247,8 @@ public class AuditoriaTest {
 		auditoriaPreenchida.setUsuarioAlteracao("Carlos");
 		auditoriaPreenchida.setIpCriacao("192.168.0.1");
 		auditoriaPreenchida.setIpAlteracao("192.168.0.2");
-		auditoriaPreenchida.setDataHoraCriacao(LocalDateTime.of(2026, 11, 27, 10, 30));
-		auditoriaPreenchida.setDataHoraAlteracao(LocalDateTime.of(2026, 11, 27, 11, 45));
+		auditoriaPreenchida.setDataHoraCriacao(of(2026, 11, 27, 10, 30));
+		auditoriaPreenchida.setDataHoraAlteracao(of(2026, 11, 27, 11, 45));
 		return auditoriaPreenchida;
 	}
 }

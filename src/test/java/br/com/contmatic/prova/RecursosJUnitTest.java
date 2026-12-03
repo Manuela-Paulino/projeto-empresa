@@ -1,4 +1,3 @@
-
 package br.com.contmatic.prova;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -16,6 +15,8 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.Timeout;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import br.com.contmatic.prova.model.Auditoria;
 
@@ -49,30 +50,13 @@ public class RecursosJUnitTest {
 		classeIniciada = false;
 	}
 
-	@Test
+	@ParameterizedTest
 	@Order(1)
 	@Timeout(value = 5, unit = TimeUnit.SECONDS)
-	void deve_executar_primeiro_teste_dentro_do_tempo_limite() {
+	@ValueSource(ints = { 1, 2, 3 })
+	void deve_executar_testes_na_ordem_definida(int ordemEsperada) {
 		ordemExecutada++;
-		assertEquals(1, ordemExecutada);
-		assertTrue(classeIniciada);
-		assertTrue(testeIniciado);
-	}
-
-	@Test
-	@Order(2)
-	void deve_executar_segundo_teste_na_ordem_definida() {
-		ordemExecutada++;
-		assertEquals(2, ordemExecutada);
-		assertTrue(classeIniciada);
-		assertTrue(testeIniciado);
-	}
-
-	@Test
-	@Order(3)
-	void deve_executar_terceiro_teste_na_ordem_definida() {
-		ordemExecutada++;
-		assertEquals(3, ordemExecutada);
+		assertEquals(ordemEsperada, ordemExecutada);
 		assertTrue(classeIniciada);
 		assertTrue(testeIniciado);
 	}

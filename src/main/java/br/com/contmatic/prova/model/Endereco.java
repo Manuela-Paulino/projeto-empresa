@@ -1,10 +1,15 @@
 package br.com.contmatic.prova.model;
 
-import java.util.Objects;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO;
+import static br.com.contmatic.prova.util.CepUtil.validateZipCode;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateRequired;
 
-import br.com.contmatic.prova.constantes.EnderecoConstantes;
-import br.com.contmatic.prova.util.CepUtil;
-import br.com.contmatic.prova.util.ValidacaoUtil;
+import java.util.Objects;
 
 public class Endereco extends Auditoria {
 
@@ -21,8 +26,8 @@ public class Endereco extends Auditoria {
 	}
 
 	public void setCep(String cep) {
-		ValidacaoUtil.validateRequired(cep, EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO);
-		CepUtil.validateZipCode(cep);
+		validateRequired(cep, MENSAGEM_CEP_OBRIGATORIO);
+		validateZipCode(cep);
 		this.cep = cep;
 	}
 
@@ -31,7 +36,7 @@ public class Endereco extends Auditoria {
 	}
 
 	public void setLogradouro(String logradouro) {
-		ValidacaoUtil.validateRequired(logradouro, EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO);
+		validateRequired(logradouro, MENSAGEM_LOGRADOURO_OBRIGATORIO);
 		this.logradouro = logradouro;
 	}
 
@@ -40,7 +45,7 @@ public class Endereco extends Auditoria {
 	}
 
 	public void setNumero(String numero) {
-		ValidacaoUtil.validateRequired(numero, EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO);
+		validateRequired(numero, MENSAGEM_NUMERO_OBRIGATORIO);
 		this.numero = numero;
 	}
 
@@ -57,7 +62,7 @@ public class Endereco extends Auditoria {
 	}
 
 	public void setBairro(String bairro) {
-		ValidacaoUtil.validateRequired(bairro, EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO);
+		validateRequired(bairro, MENSAGEM_BAIRRO_OBRIGATORIO);
 		this.bairro = bairro;
 	}
 
@@ -66,7 +71,7 @@ public class Endereco extends Auditoria {
 	}
 
 	public void setCidade(String cidade) {
-		ValidacaoUtil.validateRequired(cidade, EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA);
+		validateRequired(cidade, MENSAGEM_CIDADE_OBRIGATORIA);
 		this.cidade = cidade;
 	}
 
@@ -75,8 +80,28 @@ public class Endereco extends Auditoria {
 	}
 
 	public void setEstado(String estado) {
-		ValidacaoUtil.validateRequired(estado, EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO);
+		validateRequired(estado, MENSAGEM_ESTADO_OBRIGATORIO);
 		this.estado = estado;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(bairro, cep, cidade, complemento, estado, logradouro, numero);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (obj == null || getClass() != obj.getClass()) {
+			return false;
+		}
+		Endereco other = (Endereco) obj;
+		return Objects.equals(bairro, other.bairro) && Objects.equals(cep, other.cep)
+				&& Objects.equals(cidade, other.cidade) && Objects.equals(complemento, other.complemento)
+				&& Objects.equals(estado, other.estado) && Objects.equals(logradouro, other.logradouro)
+				&& Objects.equals(numero, other.numero);
 	}
 
 	@Override
@@ -98,25 +123,5 @@ public class Endereco extends Auditoria {
 		builder.append(estado);
 		builder.append("]");
 		return builder.toString();
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(bairro, cep, cidade, complemento, estado, logradouro, numero);
-	}
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null || getClass() != obj.getClass()) {
-			return false;
-		}
-		Endereco other = (Endereco) obj;
-		return Objects.equals(bairro, other.bairro) && Objects.equals(cep, other.cep)
-				&& Objects.equals(cidade, other.cidade) && Objects.equals(complemento, other.complemento)
-				&& Objects.equals(estado, other.estado) && Objects.equals(logradouro, other.logradouro)
-				&& Objects.equals(numero, other.numero);
 	}
 }

@@ -1,6 +1,7 @@
 package br.com.contmatic.prova.util;
 
-import br.com.contmatic.prova.constantes.EnderecoConstantes;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_CEP_INVALIDO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.PADRAO_CEP;
 
 public final class CepUtil {
 
@@ -9,11 +10,11 @@ public final class CepUtil {
 
 	public static void validateZipCode(String cep) {
 		if (!isValidZipCode(cep)) {
-			throw new IllegalArgumentException(EnderecoConstantes.MENSAGEM_CEP_INVALIDO);
+			throw new IllegalArgumentException(MENSAGEM_CEP_INVALIDO);
 		}
 	}
 
 	private static boolean isValidZipCode(String cep) {
-		return cep != null && cep.matches(EnderecoConstantes.PADRAO_CEP);
+		return cep != null && cep.matches(PADRAO_CEP);
 	}
 }

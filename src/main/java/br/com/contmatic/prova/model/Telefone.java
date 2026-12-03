@@ -1,10 +1,12 @@
 package br.com.contmatic.prova.model;
 
-import java.util.Objects;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.MENSAGEM_DDD_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.TelefoneConstantes.MENSAGEM_NUMERO_OBRIGATORIO;
+import static br.com.contmatic.prova.util.TelefoneUtil.validateAreaCode;
+import static br.com.contmatic.prova.util.TelefoneUtil.validatePhoneNumber;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateRequired;
 
-import br.com.contmatic.prova.constantes.TelefoneConstantes;
-import br.com.contmatic.prova.util.TelefoneUtil;
-import br.com.contmatic.prova.util.ValidacaoUtil;
+import java.util.Objects;
 
 public class Telefone extends Auditoria {
 
@@ -16,8 +18,8 @@ public class Telefone extends Auditoria {
 	}
 
 	public void setDdd(String ddd) {
-		ValidacaoUtil.validateRequired(ddd, TelefoneConstantes.MENSAGEM_DDD_OBRIGATORIO);
-		TelefoneUtil.validateAreaCode(ddd);
+		validateRequired(ddd, MENSAGEM_DDD_OBRIGATORIO);
+		validateAreaCode(ddd);
 		this.ddd = ddd;
 	}
 
@@ -26,20 +28,9 @@ public class Telefone extends Auditoria {
 	}
 
 	public void setNumero(String numero) {
-		ValidacaoUtil.validateRequired(numero, TelefoneConstantes.MENSAGEM_NUMERO_OBRIGATORIO);
-		TelefoneUtil.validatePhoneNumber(numero);
+		validateRequired(numero, MENSAGEM_NUMERO_OBRIGATORIO);
+		validatePhoneNumber(numero);
 		this.numero = numero;
-	}
-
-	@Override
-	public String toString() {
-		StringBuilder builder = new StringBuilder();
-		builder.append("Telefone [ddd=");
-		builder.append(ddd);
-		builder.append(", numero=");
-		builder.append(numero);
-		builder.append("]");
-		return builder.toString();
 	}
 
 	@Override
@@ -57,5 +48,16 @@ public class Telefone extends Auditoria {
 		}
 		Telefone other = (Telefone) obj;
 		return ddd != null && numero != null && Objects.equals(ddd, other.ddd) && Objects.equals(numero, other.numero);
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder builder = new StringBuilder();
+		builder.append("Telefone [ddd=");
+		builder.append(ddd);
+		builder.append(", numero=");
+		builder.append(numero);
+		builder.append("]");
+		return builder.toString();
 	}
 }

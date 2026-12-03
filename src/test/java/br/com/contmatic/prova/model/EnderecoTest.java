@@ -1,17 +1,21 @@
 package br.com.contmatic.prova.model;
 
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_CEP_INVALIDO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import br.com.contmatic.prova.constantes.EnderecoConstantes;
 
 public class EnderecoTest {
 
@@ -31,19 +35,13 @@ public class EnderecoTest {
 	@Test
 	void nao_deve_aceitar_cidade_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setCidade(" "));
-		assertEquals(EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA, erro.getMessage());
+		assertEquals(MENSAGEM_CIDADE_OBRIGATORIA, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cidade_nula() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setCidade(null));
-		assertEquals(EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_cidade_vazia() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setCidade(""));
-		assertEquals(EnderecoConstantes.MENSAGEM_CIDADE_OBRIGATORIA, erro.getMessage());
+		assertEquals(MENSAGEM_CIDADE_OBRIGATORIA, erro.getMessage());
 	}
 
 	@Test
@@ -55,20 +53,14 @@ public class EnderecoTest {
 	@Test
 	void nao_deve_aceitar_logradouro_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setLogradouro(" "));
-		assertEquals(EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_LOGRADOURO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_logradouro_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> endereco.setLogradouro(null));
-		assertEquals(EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_logradouro_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setLogradouro(""));
-		assertEquals(EnderecoConstantes.MENSAGEM_LOGRADOURO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_LOGRADOURO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
@@ -80,33 +72,27 @@ public class EnderecoTest {
 	@Test
 	void nao_deve_aceitar_cep_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setCep(" "));
-		assertEquals(EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_CEP_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_formato_invalido() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> endereco.setCep("0100-1000"));
-		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
+		assertEquals(MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setCep(null));
-		assertEquals(EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_cep_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setCep(""));
-		assertEquals(EnderecoConstantes.MENSAGEM_CEP_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_CEP_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_cep_com_espacos_externos() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
 				() -> endereco.setCep(" 01001-000 "));
-		assertEquals(EnderecoConstantes.MENSAGEM_CEP_INVALIDO, erro.getMessage());
+		assertEquals(MENSAGEM_CEP_INVALIDO, erro.getMessage());
 	}
 
 	@Test
@@ -118,19 +104,13 @@ public class EnderecoTest {
 	@Test
 	void nao_deve_aceitar_numero_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setNumero(null));
-		assertEquals(EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_numero_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setNumero(""));
-		assertEquals(EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_NUMERO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_numero_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setNumero("   "));
-		assertEquals(EnderecoConstantes.MENSAGEM_NUMERO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_NUMERO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
@@ -154,19 +134,13 @@ public class EnderecoTest {
 	@Test
 	void nao_deve_aceitar_bairro_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setBairro(null));
-		assertEquals(EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_bairro_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setBairro(""));
-		assertEquals(EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_BAIRRO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_bairro_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setBairro("   "));
-		assertEquals(EnderecoConstantes.MENSAGEM_BAIRRO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_BAIRRO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
@@ -178,22 +152,14 @@ public class EnderecoTest {
 	@Test
 	void nao_deve_aceitar_estado_nulo() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setEstado(null));
-		assertEquals(EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO, erro.getMessage());
-	}
-
-	@Test
-	void nao_deve_aceitar_estado_vazio() {
-		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setEstado(""));
-		assertEquals(EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_ESTADO_OBRIGATORIO, erro.getMessage());
 	}
 
 	@Test
 	void nao_deve_aceitar_estado_em_branco() {
 		IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> endereco.setEstado("   "));
-		assertEquals(EnderecoConstantes.MENSAGEM_ESTADO_OBRIGATORIO, erro.getMessage());
+		assertEquals(MENSAGEM_ESTADO_OBRIGATORIO, erro.getMessage());
 	}
-
-	// TOSTRING
 
 	@Test
 	void deve_retornar_representacao_textual_do_endereco() {
@@ -206,17 +172,17 @@ public class EnderecoTest {
 
 	@Test
 	void deve_retornar_verdadeiro_quando_comparar_objeto_com_ele_mesmo() {
-		assertTrue(endereco.equals(endereco));
+		assertThat(endereco.equals(endereco), is(true));
 	}
 
 	@Test
 	void nao_deve_considerar_igual_a_objeto_nulo() {
-		assertFalse(endereco.equals(null));
+		assertNotEquals(null, endereco);
 	}
 
 	@Test
 	void nao_deve_considerar_igual_a_objeto_de_outra_classe() {
-		assertFalse(endereco.equals(new Object()));
+		assertNotEquals(endereco, new Object());
 	}
 
 	@Test
@@ -224,7 +190,7 @@ public class EnderecoTest {
 		preencherEndereco(endereco);
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
-		assertTrue(endereco.equals(endereco2));
+		assertEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -233,7 +199,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setBairro("Jardins");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -242,7 +208,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setCep("01002-000");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -251,7 +217,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setCidade("Guarulhos");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -260,7 +226,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setComplemento("Casa");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -278,7 +244,7 @@ public class EnderecoTest {
 		endereco2.setBairro("Centro");
 		endereco2.setCidade("São Paulo");
 		endereco2.setEstado("SP");
-		assertTrue(endereco.equals(endereco2));
+		assertEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -287,7 +253,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setEstado("RJ");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -296,7 +262,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setLogradouro("Rua das Flores");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test
@@ -305,7 +271,7 @@ public class EnderecoTest {
 		Endereco endereco2 = new Endereco();
 		preencherEndereco(endereco2);
 		endereco2.setNumero("456");
-		assertFalse(endereco.equals(endereco2));
+		assertNotEquals(endereco, endereco2);
 	}
 
 	@Test

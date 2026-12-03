@@ -1,18 +1,37 @@
 package br.com.contmatic.prova.util;
 
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.CARACTERE_ZERO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.DIGITO_VERIFICADOR_ZERO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.DIVISOR_CALCULO_DV;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.LIMITE_RESTO_DV;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_CNPJ_INVALIDO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.PADRAO_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.PADRAO_CNPJ_FORMATADO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.PESOS_PRIMEIRO_DV;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.PESOS_SEGUNDO_DV;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.POSICAO_PRIMEIRO_DV_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.POSICAO_SEGUNDO_CARACTERE;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.POSICAO_SEGUNDO_DV_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.SEPARADOR_BARRA_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.SEPARADOR_HIFEN_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.SEPARADOR_PONTO_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.TAMANHO_BASE_CNPJ;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.VALOR_INICIAL_CALCULO_DIGITO;
+
 import java.util.List;
 import java.util.Locale;
 
-import br.com.contmatic.prova.constantes.EmpresaConstantes;
-
 public final class CnpjUtil {
+
+	private static final String STRING_VAZIA = "";
 
 	private CnpjUtil() {
 	}
 
 	public static void validateCnpj(String cnpj) {
 		if (!isValidCnpj(cnpj)) {
-			throw new IllegalArgumentException(EmpresaConstantes.MENSAGEM_CNPJ_INVALIDO);
+			throw new IllegalArgumentException(MENSAGEM_CNPJ_INVALIDO);
 		}
 	}
 
@@ -33,18 +52,17 @@ public final class CnpjUtil {
 	}
 
 	private static boolean hasValidFormat(String cnpj) {
-		return cnpj.matches(EmpresaConstantes.PADRAO_CNPJ) || cnpj.matches(EmpresaConstantes.PADRAO_CNPJ_FORMATADO);
+		return cnpj.matches(PADRAO_CNPJ) || cnpj.matches(PADRAO_CNPJ_FORMATADO);
 	}
 
 	private static String removeFormatting(String cnpj) {
-		return cnpj.replace(EmpresaConstantes.SEPARADOR_PONTO_CNPJ, "")
-				.replace(EmpresaConstantes.SEPARADOR_BARRA_CNPJ, "")
-				.replace(EmpresaConstantes.SEPARADOR_HIFEN_CNPJ, "");
+		return cnpj.replace(SEPARADOR_PONTO_CNPJ, STRING_VAZIA).replace(SEPARADOR_BARRA_CNPJ, STRING_VAZIA)
+				.replace(SEPARADOR_HIFEN_CNPJ, STRING_VAZIA);
 	}
 
 	private static boolean areAllCharactersEqual(String cnpj) {
-		char primeiro = cnpj.charAt(EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE);
-		for (int indice = EmpresaConstantes.POSICAO_SEGUNDO_CARACTERE; indice < cnpj.length(); indice++) {
+		char primeiro = cnpj.charAt(POSICAO_PRIMEIRO_CARACTERE);
+		for (int indice = POSICAO_SEGUNDO_CARACTERE; indice < cnpj.length(); indice++) {
 			if (cnpj.charAt(indice) != primeiro) {
 				return false;
 			}
@@ -53,25 +71,22 @@ public final class CnpjUtil {
 	}
 
 	private static boolean areCheckDigitsValid(String cnpj) {
-		String base = cnpj.substring(EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE, EmpresaConstantes.TAMANHO_BASE_CNPJ);
-		int primeiroDigito = calculateCheckDigit(base, EmpresaConstantes.PESOS_PRIMEIRO_DV);
+		String base = cnpj.substring(POSICAO_PRIMEIRO_CARACTERE, TAMANHO_BASE_CNPJ);
+		int primeiroDigito = calculateCheckDigit(base, PESOS_PRIMEIRO_DV);
 		String baseComPrimeiroDigito = new StringBuilder(base).append(primeiroDigito).toString();
-		int segundoDigito = calculateCheckDigit(baseComPrimeiroDigito, EmpresaConstantes.PESOS_SEGUNDO_DV);
-		int primeiroInformado = cnpj.charAt(EmpresaConstantes.POSICAO_PRIMEIRO_DV_CNPJ)
-				- EmpresaConstantes.CARACTERE_ZERO;
-		int segundoInformado = cnpj.charAt(EmpresaConstantes.POSICAO_SEGUNDO_DV_CNPJ)
-				- EmpresaConstantes.CARACTERE_ZERO;
+		int segundoDigito = calculateCheckDigit(baseComPrimeiroDigito, PESOS_SEGUNDO_DV);
+		int primeiroInformado = cnpj.charAt(POSICAO_PRIMEIRO_DV_CNPJ) - CARACTERE_ZERO;
+		int segundoInformado = cnpj.charAt(POSICAO_SEGUNDO_DV_CNPJ) - CARACTERE_ZERO;
 		return primeiroDigito == primeiroInformado && segundoDigito == segundoInformado;
 	}
 
 	private static int calculateCheckDigit(String base, List<Integer> pesos) {
-		int soma = EmpresaConstantes.VALOR_INICIAL_CALCULO_DIGITO;
-		for (int indice = EmpresaConstantes.POSICAO_PRIMEIRO_CARACTERE; indice < base.length(); indice++) {
-			int valorCaractere = base.charAt(indice) - EmpresaConstantes.CARACTERE_ZERO;
+		int soma = VALOR_INICIAL_CALCULO_DIGITO;
+		for (int indice = POSICAO_PRIMEIRO_CARACTERE; indice < base.length(); indice++) {
+			int valorCaractere = base.charAt(indice) - CARACTERE_ZERO;
 			soma += valorCaractere * pesos.get(indice);
 		}
-		int resto = soma % EmpresaConstantes.DIVISOR_CALCULO_DV;
-		return resto < EmpresaConstantes.LIMITE_RESTO_DV ? EmpresaConstantes.DIGITO_VERIFICADOR_ZERO
-				: EmpresaConstantes.DIVISOR_CALCULO_DV - resto;
+		int resto = soma % DIVISOR_CALCULO_DV;
+		return resto < LIMITE_RESTO_DV ? DIGITO_VERIFICADOR_ZERO : DIVISOR_CALCULO_DV - resto;
 	}
 }

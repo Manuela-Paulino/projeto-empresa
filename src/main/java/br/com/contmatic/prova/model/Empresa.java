@@ -1,6 +1,35 @@
 
 package br.com.contmatic.prova.model;
 
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.LIMITE_CAPITAL_SOCIAL;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.LIMITE_MAXIMO_ENDERECOS;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.LIMITE_MAXIMO_TELEFONES;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_ATIVA_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_CAPITAL_SOCIAL_LIMITE_EXCEDIDO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_CAPITAL_SOCIAL_NAO_POSITIVO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_CAPITAL_SOCIAL_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_CNPJ_OBRIGATORIO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_DATA_ABERTURA_DEVE_SER_HOJE;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_DATA_ABERTURA_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_ENDERECOS_LIMITE_EXCEDIDO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_ENDERECOS_OBRIGATORIOS;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_ENDERECOS_VAZIOS;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_QUANTIDADE_FUNCIONARIOS_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_TELEFONES_LIMITE_EXCEDIDO;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_TELEFONES_OBRIGATORIOS;
+import static br.com.contmatic.prova.constantes.EmpresaConstantes.MENSAGEM_TELEFONES_VAZIOS;
+import static br.com.contmatic.prova.util.CnpjUtil.normalizeCnpj;
+import static br.com.contmatic.prova.util.CnpjUtil.validateCnpj;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateMaximum;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateNonNegative;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateNotBlank;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateNotEmpty;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateNotNull;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validatePositive;
+import static br.com.contmatic.prova.util.ValidacaoUtil.validateToday;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -8,10 +37,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-
-import br.com.contmatic.prova.constantes.EmpresaConstantes;
-import br.com.contmatic.prova.util.CnpjUtil;
-import br.com.contmatic.prova.util.ValidacaoUtil;
 
 public class Empresa extends Auditoria {
 	private String cnpj;
@@ -28,9 +53,10 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setCnpj(String cnpj) {
-		ValidacaoUtil.validateRequired(cnpj, EmpresaConstantes.MENSAGEM_CNPJ_OBRIGATORIO);
-		CnpjUtil.validateCnpj(cnpj);
-		this.cnpj = CnpjUtil.normalizeCnpj(cnpj);
+		validateNotNull(cnpj, MENSAGEM_CNPJ_OBRIGATORIO);
+		validateNotBlank(cnpj, MENSAGEM_CNPJ_OBRIGATORIO);
+		validateCnpj(cnpj);
+		this.cnpj = normalizeCnpj(cnpj);
 	}
 
 	public String getRazaoSocial() {
@@ -38,7 +64,8 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setRazaoSocial(String razaoSocial) {
-		ValidacaoUtil.validateRequired(razaoSocial, EmpresaConstantes.MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA);
+		validateNotNull(razaoSocial, MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA);
+		validateNotBlank(razaoSocial, MENSAGEM_RAZAO_SOCIAL_OBRIGATORIA);
 		this.razaoSocial = razaoSocial;
 	}
 
@@ -47,8 +74,8 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setQuantidadeFuncionarios(Integer quantidadeFuncionarios) {
-		ValidacaoUtil.validateNonNegative(quantidadeFuncionarios,
-				EmpresaConstantes.MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA);
+		validateNotNull(quantidadeFuncionarios, MENSAGEM_QUANTIDADE_FUNCIONARIOS_OBRIGATORIA);
+		validateNonNegative(quantidadeFuncionarios, MENSAGEM_QUANTIDADE_FUNCIONARIOS_NEGATIVA);
 		this.quantidadeFuncionarios = quantidadeFuncionarios;
 	}
 
@@ -57,7 +84,9 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setCapitalSocial(BigDecimal capitalSocial) {
-		ValidacaoUtil.validateNonNegative(capitalSocial, EmpresaConstantes.MENSAGEM_CAPITAL_SOCIAL_NEGATIVO);
+		validateNotNull(capitalSocial, MENSAGEM_CAPITAL_SOCIAL_OBRIGATORIO);
+		validatePositive(capitalSocial, MENSAGEM_CAPITAL_SOCIAL_NAO_POSITIVO);
+		validateMaximum(capitalSocial, LIMITE_CAPITAL_SOCIAL, MENSAGEM_CAPITAL_SOCIAL_LIMITE_EXCEDIDO);
 		this.capitalSocial = capitalSocial;
 	}
 
@@ -66,6 +95,8 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setDataAbertura(LocalDate dataAbertura) {
+		validateNotNull(dataAbertura, MENSAGEM_DATA_ABERTURA_OBRIGATORIA);
+		validateToday(dataAbertura, MENSAGEM_DATA_ABERTURA_DEVE_SER_HOJE);
 		this.dataAbertura = dataAbertura;
 	}
 
@@ -74,6 +105,7 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setAtiva(Boolean ativa) {
+		validateNotNull(ativa, MENSAGEM_ATIVA_OBRIGATORIA);
 		this.ativa = ativa;
 	}
 
@@ -82,7 +114,10 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setEnderecos(List<Endereco> enderecos) {
-		this.enderecos = enderecos == null ? new ArrayList<>() : new ArrayList<>(enderecos);
+		validateNotNull(enderecos, MENSAGEM_ENDERECOS_OBRIGATORIOS);
+		validateNotEmpty(enderecos, MENSAGEM_ENDERECOS_VAZIOS);
+		validateMaximum(enderecos, LIMITE_MAXIMO_ENDERECOS, MENSAGEM_ENDERECOS_LIMITE_EXCEDIDO);
+		this.enderecos = enderecos;
 	}
 
 	public Set<Telefone> getTelefones() {
@@ -90,7 +125,27 @@ public class Empresa extends Auditoria {
 	}
 
 	public void setTelefones(Set<Telefone> telefones) {
-		this.telefones = telefones == null ? new HashSet<>() : new HashSet<>(telefones);
+		validateNotNull(telefones, MENSAGEM_TELEFONES_OBRIGATORIOS);
+		validateNotEmpty(telefones, MENSAGEM_TELEFONES_VAZIOS);
+		validateMaximum(telefones, LIMITE_MAXIMO_TELEFONES, MENSAGEM_TELEFONES_LIMITE_EXCEDIDO);
+		this.telefones = telefones;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(cnpj);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if (obj == null || getClass() != obj.getClass()) {
+			return false;
+		}
+		Empresa other = (Empresa) obj;
+		return cnpj != null && Objects.equals(cnpj, other.cnpj);
 	}
 
 	@Override
@@ -114,22 +169,5 @@ public class Empresa extends Auditoria {
 		builder.append(telefones);
 		builder.append("]");
 		return builder.toString();
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(cnpj);
-	}
-
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null || getClass() != obj.getClass()) {
-			return false;
-		}
-		Empresa other = (Empresa) obj;
-		return cnpj != null && Objects.equals(cnpj, other.cnpj);
 	}
 }
